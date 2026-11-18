@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Embeddings · Pokémon TCG agent · Kaggle experiments</title>
+<meta name="description" content="Which facts let the same learned effect apply across cards?">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../pokemon.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to the study</a>
+<header class="wrap mast">
+  <a class="brand" href="../index.html">Kaggle experiments</a>
+  <nav aria-label="Studies">
+    <a href="../index.html">Overview</a>
+    <a href="../stellar.html">Stellar classes</a>
+    <a href="../ultrasound.html">Ultrasound</a>
+    <a href="../pokemon.html" aria-current="location">Pokémon TCG</a>
+  </nav>
+</header>
+<main class="wrap pokemon-study" id="content">
+  <header class="study-heading">
+    <h1>Pokémon TCG agent</h1>
+    <p class="quiet">June–August 2026 · <a href="https://www.kaggle.com/competitions/pokemon-tcg-ai-battle/">Kaggle AI Battle</a></p>
+  </header>
+  <nav class="study-tabs" aria-label="Pokémon research topics">
+    <a href="../pokemon.html">Overview</a>
+    <a href="search.html">Search</a>
+    <a href="embeddings.html" aria-current="page">Embeddings</a>
+    <a href="consequences.html">Consequences</a>
+    <a href="logic.html">Logic</a>
+    <a href="training.html">Training</a>
+    <a href="gameplay.html">Gameplay</a>
+  </nav>
+  <section class="study-pane" aria-labelledby="topic-title">
+    <header class="topic-heading">
+      <h2 id="topic-title">A card vector needs board context</h2>
+      <p>The same card can help for different reasons. An attachment only opens an attack if the chosen Pokémon has the right Energy for it.</p>
+    </header>
+    <div class="topic-body">
+      <figure class="study-example">
+        <figcaption>Same Energy, two legal targets</figcaption>
+        <table class="study-table">
+          <thead><tr><th scope="col">Target</th><th scope="col">Effect in this example</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Active Pokémon<br><span>One Energy short</span></th><td>Its attack becomes legal.</td></tr>
+            <tr><th scope="row">Benched Pokémon<br><span>Two Energy short</span></th><td>It builds up a future attacker.</td></tr>
+          </tbody>
+        </table>
+      </figure>
+      <div class="study-notes">
+        <details>
+          <summary>What the encoder saw</summary>
+          <p>Learned card vectors were combined with zones, effects, targets and board features, so the score could depend on the move and the position.</p>
+        </details>
+        <details>
+          <summary>Search statistics beat the encoder</summary>
+          <p>The encoder tried to predict when search would reconsider a move. Statistics from search itself predicted those labels better.</p>
+        </details>
+        <details>
+          <summary>Borrow from the same kind of move</summary>
+          <p>In a toy test, retrieving examples of the same kind of move helped more than adjusting the weights in a general similarity score.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="wrap foot">
+  <span>LacrimaeAware</span>
+  <a href="../sources.html#pokemon">Experiment records and sources</a>
+</footer>
+</body>
+</html>

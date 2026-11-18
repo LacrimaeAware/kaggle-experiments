@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Consequences · Pokémon TCG agent · Kaggle experiments</title>
+<meta name="description" content="What changes on the board when two legal moves are tried?">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../pokemon.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to the study</a>
+<header class="wrap mast">
+  <a class="brand" href="../index.html">Kaggle experiments</a>
+  <nav aria-label="Studies">
+    <a href="../index.html">Overview</a>
+    <a href="../stellar.html">Stellar classes</a>
+    <a href="../ultrasound.html">Ultrasound</a>
+    <a href="../pokemon.html" aria-current="location">Pokémon TCG</a>
+  </nav>
+</header>
+<main class="wrap pokemon-study" id="content">
+  <header class="study-heading">
+    <h1>Pokémon TCG agent</h1>
+    <p class="quiet">June–August 2026 · <a href="https://www.kaggle.com/competitions/pokemon-tcg-ai-battle/">Kaggle AI Battle</a></p>
+  </header>
+  <nav class="study-tabs" aria-label="Pokémon research topics">
+    <a href="../pokemon.html">Overview</a>
+    <a href="search.html">Search</a>
+    <a href="embeddings.html">Embeddings</a>
+    <a href="consequences.html" aria-current="page">Consequences</a>
+    <a href="logic.html">Logic</a>
+    <a href="training.html">Training</a>
+    <a href="gameplay.html">Gameplay</a>
+  </nav>
+  <section class="study-pane" aria-labelledby="topic-title">
+    <header class="topic-heading">
+      <h2 id="topic-title">Try the alternatives on the same board</h2>
+      <p>A replay records one choice. Reconstructing that position in the simulator let me apply other legal moves and compare what each one changed.</p>
+    </header>
+    <div class="topic-body">
+      <figure class="study-example">
+        <figcaption>A recorded attack comparison</figcaption>
+        <table class="study-table">
+          <thead><tr><th scope="col">Move</th><th scope="col">Damage</th><th scope="col">Card draw</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Pilot’s choice</th><td>Original</td><td>Draws a card</td></tr>
+            <tr><th scope="row">Alternative</th><td>10 more</td><td>No draw</td></tr>
+          </tbody>
+        </table>
+        <p class="study-caption">Accounting for the draw turned a supposed improvement into a trade-off. The verifier kept the pilot’s choice.</p>
+      </figure>
+      <div class="study-notes">
+        <details>
+          <summary>The engine caught missing effects</summary>
+          <p>Engine checks caught effects a card template could miss. Some Energy attachments even removed an attack from the legal options.</p>
+        </details>
+        <details>
+          <summary>Longer continuations failed repeat checks</summary>
+          <p>Repeating longer continuations with the same starting position and seed gave different results. Immediate effects remained usable as labels.</p>
+        </details>
+        <details>
+          <summary>No changes in the live verifier test</summary>
+          <p>The attack verifier found alternatives worth flagging in saved positions. In its targeted live test, it proposed no changes.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="wrap foot">
+  <span>LacrimaeAware</span>
+  <a href="../sources.html#pokemon">Experiment records and sources</a>
+</footer>
+</body>
+</html>

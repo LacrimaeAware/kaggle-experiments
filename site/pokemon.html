@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pokémon TCG agent · Kaggle experiments</title>
+<meta name="description" content="The research behind the Pokémon TCG agent, from hidden-card search and embeddings to logic and game tests.">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="pokemon.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to the study</a>
+<header class="wrap mast">
+  <a class="brand" href="index.html">Kaggle experiments</a>
+  <nav aria-label="Studies">
+    <a href="index.html">Overview</a>
+    <a href="stellar.html">Stellar classes</a>
+    <a href="ultrasound.html">Ultrasound</a>
+    <a href="pokemon.html" aria-current="location">Pokémon TCG</a>
+  </nav>
+</header>
+<main class="wrap pokemon-study" id="content">
+  <header class="study-heading">
+    <h1>Pokémon TCG agent</h1>
+    <p class="quiet">June–August 2026 · <a href="https://www.kaggle.com/competitions/pokemon-tcg-ai-battle/">Kaggle AI Battle</a></p>
+  </header>
+  <nav class="study-tabs" aria-label="Pokémon research topics">
+    <a href="pokemon.html" aria-current="page">Overview</a>
+    <a href="pokemon/search.html">Search</a>
+    <a href="pokemon/embeddings.html">Embeddings</a>
+    <a href="pokemon/consequences.html">Consequences</a>
+    <a href="pokemon/logic.html">Logic</a>
+    <a href="pokemon/training.html">Training</a>
+    <a href="pokemon/gameplay.html">Gameplay</a>
+  </nav>
+  <section class="study-pane" aria-labelledby="topic-title">
+    <header class="topic-heading">
+      <h2 id="topic-title">Could an agent pick up a new deck?</h2>
+      <p>I wanted a pilot that could learn what a card does and use that knowledge with a deck it had never played. The work moved from search and imitation to modeling what moves change and which changes matter in games.</p>
+    </header>
+    <ul class="study-directory">
+    <li><a href="pokemon/search.html"><strong>Search</strong><span>Sampling hidden hands and evaluating the resulting positions.</span></a></li>
+    <li><a href="pokemon/embeddings.html"><strong>Embeddings</strong><span>Which facts let the same learned effect apply across cards?</span></a></li>
+    <li><a href="pokemon/consequences.html"><strong>Consequences</strong><span>What changes on the board when two legal moves are tried?</span></a></li>
+    <li><a href="pokemon/logic.html"><strong>Logic</strong><span>Which sequences are equivalent, and which facts break the equivalence?</span></a></li>
+    <li><a href="pokemon/training.html"><strong>Training</strong><span>Imitation, actions from won games, and training from final outcomes.</span></a></li>
+    <li><a href="pokemon/gameplay.html"><strong>Gameplay</strong><span>Coaching, replay-derived setup, and the bench rule that changed Ogerpon.</span></a></li>
+  </ul>
+  </section>
+</main>
+<footer class="wrap foot">
+  <span>LacrimaeAware</span>
+  <a href="sources.html#pokemon">Experiment records and sources</a>
+</footer>
+</body>
+</html>

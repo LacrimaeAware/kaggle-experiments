@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Search · Pokémon TCG agent · Kaggle experiments</title>
+<meta name="description" content="Sampling hidden hands and evaluating the resulting positions.">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../pokemon.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to the study</a>
+<header class="wrap mast">
+  <a class="brand" href="../index.html">Kaggle experiments</a>
+  <nav aria-label="Studies">
+    <a href="../index.html">Overview</a>
+    <a href="../stellar.html">Stellar classes</a>
+    <a href="../ultrasound.html">Ultrasound</a>
+    <a href="../pokemon.html" aria-current="location">Pokémon TCG</a>
+  </nav>
+</header>
+<main class="wrap pokemon-study" id="content">
+  <header class="study-heading">
+    <h1>Pokémon TCG agent</h1>
+    <p class="quiet">June–August 2026 · <a href="https://www.kaggle.com/competitions/pokemon-tcg-ai-battle/">Kaggle AI Battle</a></p>
+  </header>
+  <nav class="study-tabs" aria-label="Pokémon research topics">
+    <a href="../pokemon.html">Overview</a>
+    <a href="search.html" aria-current="page">Search</a>
+    <a href="embeddings.html">Embeddings</a>
+    <a href="consequences.html">Consequences</a>
+    <a href="logic.html">Logic</a>
+    <a href="training.html">Training</a>
+    <a href="gameplay.html">Gameplay</a>
+  </nav>
+  <section class="study-pane" aria-labelledby="topic-title">
+    <header class="topic-heading">
+      <h2 id="topic-title">Compare moves with hidden cards</h2>
+      <p>The simulator gave the pilot the board and its legal moves. Search had to supply plausible versions of the opponent’s hand before it could compare what might happen next.</p>
+    </header>
+    <div class="topic-body">
+      <figure class="study-example">
+        <figcaption>One sampling experiment</figcaption>
+        <ol class="study-sequence">
+          <li><strong>Start with one position</strong><span>Keep the board and legal choices fixed.</span></li>
+          <li><strong>Sample possible opponent hands</strong><span>Use cards consistent with what has been revealed.</span></li>
+          <li><strong>Compare moves on those same hands</strong><span>Every move faces the same sampled hands.</span></li>
+        </ol>
+      </figure>
+      <div class="study-notes">
+        <details>
+          <summary>Early search sampled the wrong deck</summary>
+          <p>Early search drew the opponent’s cards from the pilot’s own deck. Later versions inferred the kind of deck from revealed cards.</p>
+        </details>
+        <details>
+          <summary>The learned score performed worse</summary>
+          <p>A win predictor ranked positions well offline. Blending it into the search evaluator produced a weaker submission.</p>
+        </details>
+        <details>
+          <summary>The deeper search lost its test</summary>
+          <p>Looking one move further did not beat the simpler search in the small head-to-head test.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="wrap foot">
+  <span>LacrimaeAware</span>
+  <a href="../sources.html#pokemon">Experiment records and sources</a>
+</footer>
+</body>
+</html>

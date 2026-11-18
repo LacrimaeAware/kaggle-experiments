@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Training · Pokémon TCG agent · Kaggle experiments</title>
+<meta name="description" content="Imitation, actions from won games, and training from final outcomes.">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../pokemon.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to the study</a>
+<header class="wrap mast">
+  <a class="brand" href="../index.html">Kaggle experiments</a>
+  <nav aria-label="Studies">
+    <a href="../index.html">Overview</a>
+    <a href="../stellar.html">Stellar classes</a>
+    <a href="../ultrasound.html">Ultrasound</a>
+    <a href="../pokemon.html" aria-current="location">Pokémon TCG</a>
+  </nav>
+</header>
+<main class="wrap pokemon-study" id="content">
+  <header class="study-heading">
+    <h1>Pokémon TCG agent</h1>
+    <p class="quiet">June–August 2026 · <a href="https://www.kaggle.com/competitions/pokemon-tcg-ai-battle/">Kaggle AI Battle</a></p>
+  </header>
+  <nav class="study-tabs" aria-label="Pokémon research topics">
+    <a href="../pokemon.html">Overview</a>
+    <a href="search.html">Search</a>
+    <a href="embeddings.html">Embeddings</a>
+    <a href="consequences.html">Consequences</a>
+    <a href="logic.html">Logic</a>
+    <a href="training.html" aria-current="page">Training</a>
+    <a href="gameplay.html">Gameplay</a>
+  </nav>
+  <section class="study-pane" aria-labelledby="topic-title">
+    <header class="topic-heading">
+      <h2 id="topic-title">Which signal teaches better play?</h2>
+      <p>I tried copying experts, labeling moves by the game result, and learning through self-play. Each experiment changed the pilot in a different way.</p>
+    </header>
+    <div class="topic-body">
+      <figure class="study-example">
+        <figcaption>Three training targets</figcaption>
+        <table class="study-table training-targets">
+          <thead><tr><th scope="col">Target</th><th scope="col">What happened</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Recorded moves</th><td>The model copied more choices. As a tie-breaker, it made the pilot attack less often.</td></tr>
+            <tr><th scope="row">Game result as a move label</th><td>Scores learned from won and lost games led to fewer wins in the pilot test.</td></tr>
+            <tr><th scope="row">Self-play outcomes</th><td>Rewards for winning changed choices. Tested versions failed to improve play.</td></tr>
+          </tbody>
+        </table>
+      </figure>
+      <div class="study-notes">
+        <details>
+          <summary>The first option was a strong baseline</summary>
+          <p>The game’s first listed option agreed with many recorded choices. Predicting when to deviate first helped the ranker beat that baseline.</p>
+        </details>
+        <details>
+          <summary>Setup can come at the cost of attacks</summary>
+          <p>Setup moves were common in winning replays. That made them easy to learn as a habit. The hard part was learning when the current board was ready to attack.</p>
+        </details>
+        <details>
+          <summary>Change one decision, measure the game</summary>
+          <p>Some trials changed one choice or the rest of a turn while keeping the incumbent pilot around it. The aim was to measure what the change did to the final result.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="wrap foot">
+  <span>LacrimaeAware</span>
+  <a href="../sources.html#pokemon">Experiment records and sources</a>
+</footer>
+</body>
+</html>

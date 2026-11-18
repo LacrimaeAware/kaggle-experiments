@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gameplay · Pokémon TCG agent · Kaggle experiments</title>
+<meta name="description" content="Coaching, replay-derived setup, and the bench rule that changed Ogerpon.">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../pokemon.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to the study</a>
+<header class="wrap mast">
+  <a class="brand" href="../index.html">Kaggle experiments</a>
+  <nav aria-label="Studies">
+    <a href="../index.html">Overview</a>
+    <a href="../stellar.html">Stellar classes</a>
+    <a href="../ultrasound.html">Ultrasound</a>
+    <a href="../pokemon.html" aria-current="location">Pokémon TCG</a>
+  </nav>
+</header>
+<main class="wrap pokemon-study" id="content">
+  <header class="study-heading">
+    <h1>Pokémon TCG agent</h1>
+    <p class="quiet">June–August 2026 · <a href="https://www.kaggle.com/competitions/pokemon-tcg-ai-battle/">Kaggle AI Battle</a></p>
+  </header>
+  <nav class="study-tabs" aria-label="Pokémon research topics">
+    <a href="../pokemon.html">Overview</a>
+    <a href="search.html">Search</a>
+    <a href="embeddings.html">Embeddings</a>
+    <a href="consequences.html">Consequences</a>
+    <a href="logic.html">Logic</a>
+    <a href="training.html">Training</a>
+    <a href="gameplay.html" aria-current="page">Gameplay</a>
+  </nav>
+  <section class="study-pane" aria-labelledby="topic-title">
+    <header class="topic-heading">
+      <h2 id="topic-title">What improved the pilots?</h2>
+      <p>I got better results when a game exposed a specific decision to change. The clearest example was how the Ogerpon pilot managed its setup.</p>
+    </header>
+    <div class="topic-body">
+      <figure class="study-example">
+        <figcaption>How Ogerpon caught up in local tests</figcaption>
+        <ol class="study-sequence">
+          <li><strong>Start with a generic pilot</strong><span>Ogerpon trailed the tuned Marnie pilot.</span></li>
+          <li><strong>Learn setup picks from winners</strong><span>Replays supplied what to fetch, play, or evolve at different stages. The gap narrowed.</span></li>
+          <li><strong>Prioritize a backup Pokémon</strong><span>Loss traces exposed an empty bench problem. Fixing that brought the pilots roughly even in this local matchup.</span></li>
+        </ol>
+      </figure>
+      <div class="study-notes">
+        <details>
+          <summary>Test one rule at a time</summary>
+          <p>I saved decisions while coaching the pilot. A batch of changes made its play worse. Testing one rule at a time made failures easier to isolate.</p>
+        </details>
+        <details>
+          <summary>Zoroark gained little from the same setup recipe</summary>
+          <p>The same replay setup approach did little for Zoroark in that matchup. The useful preferences depended on the deck and its available examples.</p>
+        </details>
+        <details>
+          <summary>Playing a deck left out of training</summary>
+          <p>How well would a pilot combining learned effects, ordered consequences and search play decks it had never trained on?</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="wrap foot">
+  <span>LacrimaeAware</span>
+  <a href="../sources.html#pokemon">Experiment records and sources</a>
+</footer>
+</body>
+</html>

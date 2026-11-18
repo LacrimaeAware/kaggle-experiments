@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="sources-page">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Methods and sources · Kaggle experiments</title><meta name="description" content="Classification and ultrasound measurement experiments.">
+<title>Methods and sources · Kaggle experiments</title><meta name="description" content="Methods and evidence for the three Kaggle studies.">
 <link rel="stylesheet" href="style.css"></head>
 <body><a class="skip" href="#content">Skip to the study</a>
-<header class="wrap mast"><a class="brand" href="index.html">Kaggle experiments</a><nav aria-label="Studies"><a href="index.html">Overview</a><a href="stellar.html">Stellar classes</a><a href="ultrasound.html">Ultrasound</a></nav></header>
+<header class="wrap mast"><a class="brand" href="index.html">Kaggle experiments</a><nav aria-label="Studies"><a href="index.html">Overview</a><a href="stellar.html">Stellar classes</a><a href="ultrasound.html">Ultrasound</a><a href="pokemon.html">Pokémon TCG</a></nav></header>
 <main class="wrap" id="content"><article>
 <header class="source-intro"><div class="intro"><h1>Methods<br>and sources</h1><p>Cross-validation, measurement definitions and the methods behind the studies.</p></div></header>
 <section class="chapter" id="stellar"><h2>Stellar classification</h2><div class="chapter-body"><p>The models used five stratified folds. Each row was predicted by a model trained on the other folds, so the comparison used out-of-fold predictions.</p>
@@ -103,6 +103,36 @@
 <ul><li><a href="https://www.kaggle.com/datasets/watehell/umud-r34-unet-weights">Base U-Net pair</a>, CC BY-NC-SA 4.0.</li><li><a href="https://www.kaggle.com/datasets/prvsiyan/umud-r34-5fold-unet-weights">Five-fold U-Net pairs</a>, CC BY-NC 4.0.</li></ul>
 <p><a href="https://www.kaggle.com/competitions/umud-challenge-muscle-architecture-in-ultrasound-data/overview/description">UMUD competition and measurement definitions</a> · <a href="https://github.com/LacrimaeAware/kaggle-experiments/blob/main/umud-muscle-architecture/mask_geometry.py">Geometry examples</a></p>
 </div></section>
+<section class="chapter" id="pokemon">
+  <h2>Pokémon TCG agent</h2>
+  <div class="chapter-body">
+    <p>Replay agreement measures how often a ranker picks the recorded move. Local simulations count wins against a named opponent. Public ladder scores come from separate competition submissions.</p>
+    <details>
+      <summary>Search, embeddings, and learned choices</summary>
+      <ul>
+        <li>The June ladder recorded 697.7 for search with a hand-written evaluator, 422.1 for a build with a learned position score blended in, and 770.9 for a rules-only build.</li>
+        <li>The card-embedding experiment used 702 positions from 160 games. The corrected comparison favored search statistics for predicting the search teacher’s judgments.</li>
+        <li>On the July replay pack, the ranker matched 56.4% of choices versus 53.3% from the scripted scores. In a local Archaludon matchup, using the ranker on ties reduced attacks per game from 4.17 to 3.17 and wins from four to two over 24 games per pilot.</li>
+      </ul>
+    </details>
+    <details>
+      <summary>Engine comparisons and logic tests</summary>
+      <ul>
+        <li>There were 380 mismatches in same-seed checks of longer continuations. The immediate attack verifier retained 132 improvements on 3,420 saved positions under its recorded effects and proposed no changes in 190 targeted live games.</li>
+        <li>The repaired move-order checker found zero incorrect merges in 4,128 toy lines. In the separate resource-and-draw toy, a hand-specified representation preserved optimal choices across 14,375 positions grouped into 4,644 cases.</li>
+      </ul>
+    </details>
+    <details>
+      <summary>Ogerpon comparison</summary>
+      <p>Against the same tuned Marnie pilot, the generic pilot won 30.7% over 300 games. Learned setup priorities reached 41.5% over 600. The bench rule reached 50.4% over 1,200. A later test against a newer Marnie build scored 46.8% over 500.</p>
+    </details>
+    <ul>
+      <li><a href="https://github.com/LacrimaeAware/kaggle-experiments/blob/main/PROVENANCE.md">Repository provenance</a></li>
+      <li><a href="https://www.kaggle.com/competitions/pokemon-tcg-ai-battle/">Kaggle competition</a> · <a href="https://matsuoinstitute.github.io/cabt/#observation-structures">Simulator observations</a></li>
+    </ul>
+    <p><a href="pokemon.html">Pokémon research retrospective</a></p>
+  </div>
+</section>
 <section class="chapter"><h2>Licenses</h2><div class="chapter-body"><p>The selected code uses the <a href="licenses/MIT.txt">MIT license</a>. Lora uses the <a href="licenses/OFL-Lora.txt">SIL Open Font License</a>. Competition data and third-party models retain their providers' terms.</p></div></section>
 </article></main>
 <footer class="wrap foot"><span>LacrimaeAware</span><a href="sources.html">Methods and sources</a></footer>
