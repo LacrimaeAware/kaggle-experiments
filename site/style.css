@@ -189,3 +189,7 @@ h1,h2,.figure-title{font-weight:400;letter-spacing:-.03em}
 }
 @media(max-width:410px){.paths section{grid-template-columns:1fr}.paths .plate{max-width:128px}.mast nav{gap:11px}.mast nav a{font-size:12px}}
 @media print{.chapter[hidden]{display:block!important}.chapters,.change-map button,.bend-actions{display:none}.mast{box-shadow:none}}
+@media(max-width:460px){
+ .change-map figcaption{align-items:flex-start;flex-direction:column}
+ .change-map button{width:100%;min-height:40px}
+}

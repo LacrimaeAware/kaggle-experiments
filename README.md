@@ -2,7 +2,9 @@
 
 A stellar classifier gained balanced accuracy while making 375 more mistakes. A synthetic curve test exposed an ambiguity in angle measurements. A card-game ranker matched more recorded choices yet won fewer games in a small local comparison.
 
-[Project pages](https://lacrimaeaware.github.io/kaggle-experiments/).
+[Explore the interactive studies](https://lacrimaeaware.github.io/kaggle-experiments/)
+
+[![Corrected and introduced errors for two stellar classifiers, with an option to group by object class](site/assets/preview.png)](https://lacrimaeaware.github.io/kaggle-experiments/)
 
 | Study | Techniques explored | Question | Read |
 |---|---|---|---|
