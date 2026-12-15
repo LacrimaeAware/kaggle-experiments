@@ -4,45 +4,66 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kaggle experiments</title>
-<meta name="description" content="Kaggle projects for learning classification, image measurement and game-agent techniques.">
+<meta name="description" content="Compare classification errors, bend synthetic muscle fibres and test how a card agent’s replay score compares with its wins.">
 <link rel="stylesheet" href="style.css?v=20261215b">
+<link rel="stylesheet" href="overview.css">
 </head>
 <body>
 <a class="skip" href="#content">Skip to the studies</a>
 <header class="wrap mast">
 <a class="brand" href="index.html">Kaggle experiments</a>
-<nav aria-label="Studies">
-<a href="index.html" aria-current="page">Overview</a>
-<a href="stellar.html">Stellar classes</a>
-<a href="ultrasound.html">Ultrasound</a>
-<a href="pokemon.html">Pokémon TCG</a>
-</nav>
+<a class="source" href="sources.html">Methods and sources</a>
 </header>
-<main class="wrap" id="content">
-<section class="observatory">
-<div class="intro">
-<h1>How can a better score mean more mistakes?</h1>
-<p>Three models working together recognized more stars and quasars. On the same 30,000 objects, they also made <strong>375 more mistakes</strong> than a single classifier.</p>
-<a class="go" href="stellar.html">Explore stellar classification <span aria-hidden="true">→</span></a>
+<main class="wrap gallery" id="content">
+<h1>What does a score miss?</h1>
+<div class="experiments">
+<section id="stellar" class="test">
+<div class="question">
+<h2><a href="stellar.html">Stellar classification<span aria-hidden="true"> →</span></a></h2>
+<p>Combining three classifiers raised balanced accuracy but added 375 errors on 30,000 objects.</p>
+<button type="button" class="inspect" aria-controls="stellar-chart" aria-expanded="false" hidden>Expand chart</button>
 </div>
-<figure class="change-map" aria-label="Changes in classification errors">
+<div class="example" id="stellar-chart"><figure class="change-map" aria-label="Changes in classification errors">
 <svg viewBox="0 0 560 307" id="objects" role="img" aria-label="168 errors corrected, 543 introduced. Each mark represents one object."></svg>
 <figcaption><div><b>168</b> corrected <b>543</b> introduced</div>
 <button id="regroup" type="button" hidden>Group by class</button></figcaption>
-<p id="objects-note">Each dot represents an object that only one classifier got right.</p>
-</figure>
+<p id="objects-note" aria-live="polite">Each dot represents an object that only one classifier got right.</p>
+</figure></div>
 </section>
-<div class="paths">
-<section>
-<a class="plate" href="ultrasound.html" aria-label="Open the angle experiment"><svg viewBox="0 0 230 163" aria-hidden="true">
-<g stroke="currentColor" fill="none"><path d="M6 27H224M6 136H224"/><path stroke-dasharray="4 6" d="M15 27 215 136"/></g>
-<path class="trace-line" pathLength="1" d="M15 27Q115 20 215 136" fill="none" stroke="#076a9e" stroke-width="3.5"/>
-<path class="trace-line" pathLength="1" d="M15 27Q115 143 215 136" fill="none" stroke="#be4a1b" stroke-width="3.5"/>
-<g fill="currentColor"><circle cx="15" cy="27" r="4"/><circle cx="215" cy="136" r="4"/></g>
-</svg></a><div><h2><a href="ultrasound.html">Muscle ultrasound</a></h2><p>What does a straight line miss when a muscle fibre bends?</p><a href="ultrasound.html" class="entry-link">Vary the curvature</a></div>
+<section id="ultrasound" class="test">
+<div class="question">
+<h2><a href="ultrasound.html">Muscle ultrasound<span aria-hidden="true"> →</span></a></h2>
+<p>Two simulated fibres share a straight-line fit. Do they meet the boundary at the same angle?</p>
+<button type="button" class="inspect" aria-controls="ultrasound-chart" aria-expanded="false" hidden>Expand chart</button>
+</div>
+<div class="example" id="ultrasound-chart"><figure class="bend-demo" aria-label="Muscle fibre angle test" id="bend-demo">
+<svg viewBox="0 0 480 190" role="img" aria-labelledby="bend-title bend-description">
+<title id="bend-title">Opposite bends with identical endpoints</title>
+<desc id="bend-description">Two parabolas link the same endpoints. At the lower boundary the steep curve has a tangent angle of 30.26 degrees, the shallow one 4.76 degrees.</desc>
+<path d="M10 25H470 M10 163H470" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<path d="M33 25L447 163" fill="none" stroke="#626d68" stroke-width="1.5" stroke-dasharray="5 4"/>
+<path class="trace-line" pathLength="1" id="steep-curve" d="M33 25Q240 42.25 447 163" fill="none" stroke="var(--green)" stroke-width="3"/>
+<path class="trace-line" pathLength="1" id="shallow-curve" d="M33 25Q240 145.75 447 163" fill="none" stroke="var(--rust)" stroke-width="3"/>
+<circle cx="33" cy="25" r="4" fill="currentColor"/><circle cx="447" cy="163" r="4" fill="currentColor"/>
+<text x="405" text-anchor="end" y="55" id="steep-label" fill="var(--green)">30.26° at end</text>
+<text x="60" y="139" id="shallow-label" fill="var(--rust)">4.76° at end</text>
+</svg>
+<div class="study-controls" hidden>
+<label for="bend">Midpoint offset</label>
+<input type="range" min="0" max="45" step="15" value="45" id="bend">
+<output for="bend">45 px</output>
+</div>
+<figcaption aria-live="polite"><strong>25.49° apart</strong> Both full-line fits give 18.50°. The dashed line joins the endpoints.</figcaption>
+</figure></div>
 </section>
-<section id="pokemon">
-<a class="plate" href="pokemon.html" aria-label="Open the card agent study"><svg viewBox="0 0 230 163" aria-hidden="true">
+<section id="pokemon" class="test">
+<div class="question">
+<h2><a href="pokemon.html">Pokémon TCG agent<span aria-hidden="true"> →</span></a></h2>
+<p>A model matched more recorded moves than a scripted agent. Did that help the agent win?</p>
+<button type="button" class="inspect" aria-controls="pokemon-chart" aria-expanded="false" hidden>Expand chart</button>
+</div>
+<div class="example" id="pokemon-chart"><figure class="play-test">
+<svg class="move-tree" viewBox="0 0 230 163" aria-hidden="true">
 <g fill="none" stroke="#7ba5bc" stroke-width="2">
 <path stroke-dasharray="4 4" d="M48 81 Q90 81 106 30 M115 85Q155 85 178 28M115 85Q155 85 178 132"/>
 <path class="trace-line" pathLength="1" stroke="#156089" stroke-width="3" d="M48 81H182M48 81Q90 81 106 132"/></g>
@@ -50,14 +71,35 @@
 <rect x="25" y="56" rx="4" width="34" height="50" transform="rotate(-15 40 80)"/><rect x="37" y="54" rx="4" width="34" height="50"/>
 <circle cx="106" cy="30" r="7"/><circle cx="106" cy="81" r="7"/><circle cx="106" cy="132" r="7"/><circle cx="178" cy="28" r="7"/><circle cx="178" cy="132" r="7"/></g>
 <path d="M54 68l8 11-8 11-8-11z" fill="#095d89"/><circle cx="178" cy="81" r="9" fill="#c14e14"/>
-</svg></a><div><h2><a href="pokemon.html">Pokémon TCG agent</a></h2><p>Does copying more recorded moves lead to more wins?</p><a href="pokemon.html" class="entry-link">Follow the decisions</a></div>
+</svg>
+
+<svg viewBox="0 0 390 188" role="img" aria-labelledby="agent-title agent-desc">
+<title id="agent-title">Local wins against Archaludon</title>
+<desc id="agent-desc">The scripted agent won 4 of 24 games. The agent with a ranker breaking ties won 2 of 24.</desc>
+<g fill="#d1e3ee"><rect width="382" height="21" y="43" x="4"/><rect width="382" height="21" y="136" x="4"/></g>
+<rect id="pilot-score" x="4" y="43" width="63.667" height="21" fill="#086fa1"/>
+<rect id="ranker-score" x="4" y="136" width="31.833" height="21" fill="#c45621"/>
+<text id="pilot-label" x="4" y="29">Scripted agent</text>
+<text id="pilot-value" x="385" y="29" text-anchor="end">4 / 24</text>
+<text id="ranker-label" x="4" y="122">Ranker breaks ties</text>
+<text id="ranker-value" x="385" y="122" text-anchor="end">2 / 24</text>
+</svg>
+<label class="play-input" hidden>Compare <select id="play-mode">
+<option value="wins">Local wins</option>
+<option value="replay">Replay agreement</option>
+<option value="attacks">Attacks per game</option>
+</select></label>
+<figcaption aria-live="polite">With the ranker breaking ties, the agent won two fewer games against Archaludon in this small test.</figcaption>
+</figure></div>
 </section>
 </div>
 </main>
-<script src="objects.js" defer></script>
+<noscript><style>.change-map #objects,#objects-note { display:none; }</style></noscript>
+<script src="study.js" defer></script>
+<script src="objects.js?v=20261215c" defer></script>
 <footer class="wrap foot">
 <span>LacrimaeAware</span>
-<a href="sources.html">Methods and sources</a>
+<a href="https://github.com/LacrimaeAware/kaggle-experiments">GitHub repository</a>
 </footer>
 </body>
 </html>

@@ -42,6 +42,9 @@
     const targets=marks.map(m=>[m.a??(start?280:m.x),m.b??(start?160:m.y),grouped?m.u:m.x,grouped?m.v:m.y]);
     labels.forEach(l=>l.el.style.opacity=l.grouped===grouped?'1':'0');
     button.textContent=grouped?'Group by outcome':'Group by class';
+    svg.setAttribute('aria-label', grouped
+      ? 'Corrected 128 star errors and 40 quasar errors. Introduced 537 galaxy errors and 6 quasar errors.'
+      : '168 errors corrected, 543 introduced. Each dot represents one object.');
     msg.textContent=grouped?'Galaxies account for 537 of the 543 new mistakes.':'Each dot represents an object that only one classifier got right.';
     function paint(t) {
       const p=reduce.matches?1:Math.min(1,Math.max(0,(t-t0)/(start?1350:650)));
@@ -59,3 +62,65 @@
   button.addEventListener('click',()=>{grouped=!grouped;draw()});
   draw(true);
 })();
+
+// The July replay test evaluates the ranker directly. In the local games it only breaks ties.
+// Source: PROVENANCE.md, July replay ranking.
+(() => {
+  const figure = document.querySelector('.play-test');
+  const mode = figure.querySelector('select');
+  const options = {
+    wins: {
+      labels: ['Scripted agent', 'Ranker breaks ties'],
+      data: [4, 2], max: 24, suffix: ' / 24',
+      note: 'With the ranker breaking ties, the agent won two fewer games against Archaludon in this small test.'
+    },
+    replay: {
+      labels: ['Scripted scores', 'Ranker alone'],
+      data: [53.28, 56.4], max: 100, suffix: '%',
+      note: 'The ranker matched more held-out moves from won games. In live play it only broke ties.'
+    },
+    attacks: {
+      labels: ['Scripted agent', 'Ranker breaks ties'],
+      data: [4.17, 3.17], max: 5, suffix: '',
+      note: 'The agent made one fewer attack per game on average. Each bar spans up to five attacks.'
+    }
+  };
+  function update() {
+    const sample = options[mode.value];
+    const names = ['pilot', 'ranker'];
+    const desc = names.map((id, i) => {
+      const value = sample.data[i] + sample.suffix;
+      figure.querySelector('#' + id + '-value').textContent = value;
+      figure.querySelector('#' + id + '-label').textContent = sample.labels[i];
+      const bar = figure.querySelector('#' + id + '-score');
+      bar.setAttribute('width', 382);
+      bar.style.transform = 'scaleX(' + sample.data[i] / sample.max + ')';
+      return sample.labels[i] + ' ' + value;
+    });
+    figure.querySelector('#agent-title').textContent = mode.selectedOptions[0].textContent;
+    figure.querySelector('#agent-desc').textContent = desc.join('. ');
+    figure.querySelector('figcaption').textContent = sample.note;
+  }
+  mode.addEventListener('change', update);
+  mode.closest('label').hidden = false;
+  update();
+})();
+
+// Keep a compact version of every figure in view on small screens.
+const compact = matchMedia('(max-width: 849px)');
+for (const test of document.querySelectorAll('.test')) {
+  const button = test.querySelector('.inspect');
+  function sync() {
+    const collapsed = compact.matches && button.getAttribute('aria-expanded') === 'false';
+    button.setAttribute('aria-label', (collapsed ? 'Expand chart for ' : 'Collapse chart for ') + test.querySelector('h2 a').firstChild.textContent);
+    button.hidden = !compact.matches;
+    test.classList.toggle('compact', collapsed);
+    button.textContent = collapsed ? 'Expand chart' : 'Collapse chart';
+  }
+  button.addEventListener('click', () => {
+    button.setAttribute('aria-expanded', button.getAttribute('aria-expanded') === 'false');
+    sync();
+  });
+  compact.addEventListener('change', sync);
+  sync();
+}

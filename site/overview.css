@@ -1,0 +1,99 @@
+.mast .source { font-size: 14px; color: #e3f4ff; text-decoration-color: #87bbd6; }
+.gallery { padding: clamp(30px, 4.8vw, 66px) 0 45px; }
+.gallery h1 { font-size: clamp(36px, 4.6vw, 62px); margin-bottom: clamp(25px, 4vw, 50px); }
+.experiments {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(20px, 3.2vw, 42px);
+}
+.test { min-width: 0; display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 20px; }
+.question { border-top: 2px solid #175a79; padding-top: 15px; }
+.question h2 { font-size: clamp(21px, 2.18vw, 27px); }
+.question a { text-decoration: none; }
+.question a span { color: #04699b; font-family: system-ui, sans-serif; }
+.question a:hover { text-decoration: underline; }
+.question p { font-size: 16px; line-height: 1.52; margin-top: 13px; color: #304c5e; }
+.example { background: #edf7fc; padding: 14px 16px 20px; min-width: 0; }
+.example figure { height: 100%; display: flex; flex-direction: column; gap: 12px; width: 100%; }
+.example svg { display: block; width: 100%; height: auto; aspect-ratio: 1.75; margin: 0; }
+.change-map svg text { font-size: 23px; }
+.bend-demo svg text { font-size: 20px; }
+.play-test text { font-size: 17px; fill: #253d54; }
+.play-test [id$="value"] { font-weight: 650; font-variant-numeric: tabular-nums; }
+.play-test rect[id] { transform-origin: 4px 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .play-test rect[id] { transition: transform .42s ease-out; }
+}
+.gallery button:focus-visible, .gallery select:focus-visible { outline: 3px solid #ab4417; outline-offset: 2px; }
+.example figcaption, #objects-note { margin: 0; color: #354f60; font-size: 14px; line-height: 1.52; }
+.example .change-map figcaption { display: contents; }
+.change-map figcaption div { display: flex; align-items: center; gap: 5px; }
+.change-map figcaption b { font-size: 17px; }
+.change-map figcaption button { order: 1; margin-top: auto; width: 100%; }
+.example .study-controls:not([hidden]), .play-input:not([hidden]) {
+  display: flex; align-items: center; justify-content: space-between; gap: 9px; margin: 0;
+  font-size: 14px; color: #253d54; font-weight: 500; min-height: 32px;
+}
+.example .play-input:not([hidden]) { order: 1; margin-top: auto; }
+.example .play-input select {
+  font: inherit; font-size: 14px; background: white; color: #114d70; cursor: pointer;
+  border: 1px solid #799fb4; padding: 6px; min-height: 37px; min-width: 0; border-radius: 4px;
+}
+.bend-demo .bend-actions { display: none; }
+.example .study-controls input[type="range"] { min-width: 60px; }
+.example .study-controls:not([hidden]) { order: 1; margin-top: auto; }
+.bend-demo figcaption strong { display: block; color: #172d40; font-size: 16px; margin-bottom: 4px; }
+.play-test .move-tree { display: none; }
+.foot { border-top: 1px solid var(--line); }
+@media (min-width: 850px) and (max-width: 1000px) {
+  .example { padding-inline: 10px; }
+  .example .play-input:not([hidden]) { flex-wrap: wrap; }
+  .example .study-controls:not([hidden]) { column-gap: 3px; }
+  .question p { font-size: 15px; }
+  .change-map figcaption div { flex-wrap: wrap; }
+}
+@media (max-width: 849px) {
+  .gallery { max-width: 640px; padding: 26px 0; }
+  .gallery h1 { font-size: clamp(26px, 7.7vw, 42px); margin: 0 0 24px; }
+  .experiments { display: block; }
+  .test {
+    display: grid; grid-template-columns: 1fr; grid-template-rows: auto;
+    padding: 19px 0 14px; border-top: 1px solid #9fbdce; gap: 12px;
+  }
+  .question { border: 0; padding: 0; }
+  .question h2 { font-size: clamp(20px, 4.6vw, 26px); }
+  .question p { margin-top: 8px; font-size: 14px; line-height: 1.42; }
+  .question .inspect {
+    border: 0; background: none; color: #055e8b; font: 500 14px system-ui;
+    text-decoration: underline; text-underline-offset: 3px; padding: 9px 0; cursor: pointer;
+  }
+  .test.compact { grid-template-columns: minmax(0, 1fr) 29%; align-items: center; }
+  .compact .example { background: none; padding: 0; }
+  .compact .example figure > :not(svg), .compact .example svg text,
+  .compact .example .study-controls:not([hidden]), .compact .play-test > svg:not(.move-tree) { display: none; }
+  .compact .play-test .move-tree { display: block; aspect-ratio: auto; }
+  .compact .example svg { width: 100%; overflow: visible; }
+  .compact .bend-demo svg path { stroke-width: 7px; }
+  .compact .bend-demo svg path:first-of-type { stroke-width: 2px; }
+  .compact #objects circle { r: 3.7px; }
+  .test:not(.compact) figure { max-width: 450px; margin: 0 auto; }
+  .test:not(.compact) .example { padding: 12px 15px 20px; }
+  .test:not(.compact) #objects { margin: 0; }
+  .inspect:focus-visible { outline-offset: 0; }
+}
+@media (max-width: 700px) {
+  .mast { flex-direction: row; align-items: center; justify-content: space-between; }
+  .mast .brand { font-size: 15px; gap: 7px; }
+  .mast .brand::before { height: 22px; width: 22px; }
+  .mast .source { font-size: 12px; }
+}
+@media (max-width: 380px) {
+  .mast .brand { font-size: 14px; }
+  .mast .brand::before { display: none; }
+  .test.compact { grid-template-columns: minmax(0, 1fr) 27%; gap: 6px; }
+  .question h2 { font-size: 18px; }
+  .change-map figcaption b+b { margin-left: 4px; }
+}
+@media print {
+  .inspect { display: none !important; }
+}
