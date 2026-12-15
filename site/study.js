@@ -67,3 +67,61 @@ const metric = document.querySelector("#metric-demo");
 const angle = document.querySelector("#bend-demo");
 if (metric) metricView(metric);
 if (angle) angleView(angle);
+// A direct link selects the relevant part of each study. Without JS, all sections remain readable.
+function showSections(){
+  const nav = document.querySelector('nav.chapters');
+  if(!nav)return;
+  const sections = Array.from(document.querySelectorAll('article > section.chapter'));
+  const links = Array.from(nav.querySelectorAll('a'));
+  function choose(target){
+    const current = sections.find(el=>el.contains(target)) || sections[0];
+    for(const section of sections)section.hidden = section !== current;
+    for(const link of links){
+      if(link.hash==='#'+current.id)link.setAttribute('aria-current','location');
+      else link.removeAttribute('aria-current');
+    }
+    return current;
+  }
+  function update(){
+    const target=document.getElementById(location.hash.slice(1));
+    const section=choose(target);
+    if(!target||!section.contains(target))return;
+    if(target!==section) {
+      const inner=target.closest('details');
+      if(inner)inner.open=true;
+      target.scrollIntoView({block:'start'});
+    }else if(nav.getBoundingClientRect().top<0 || section.getBoundingClientRect().top>innerHeight*.7){
+      nav.scrollIntoView({block:'start'});
+    }
+  }
+  for(const link of links){
+    link.addEventListener('click',e=>{
+      if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+      e.preventDefault();
+      if(link.hash!==location.hash)history.pushState(null,'',link.hash);
+      const section=choose(document.getElementById(link.hash.slice(1)));
+      if(section.getBoundingClientRect().top>innerHeight*.7)nav.scrollIntoView({block:'start'});
+    });
+  }
+  window.addEventListener('hashchange',update);
+  update();
+}
+showSections();
+
+if(angle){
+  const control=angle.querySelector('#bend');
+  const group=document.createElement('div');
+  group.className='bend-actions';
+  group.setAttribute('role','group');
+  group.setAttribute('aria-label','Set midpoint offset');
+  for(const value of [0,15,30,45]){
+    const el=document.createElement('button');
+    el.textContent=value+' px';
+    el.type='button';
+    el.addEventListener('click',()=>{control.value=value;control.dispatchEvent(new Event('input'));});
+    const sync=()=>el.setAttribute('aria-pressed',Number(control.value)===value);
+    control.addEventListener('input',sync);sync();
+    group.append(el);
+  }
+  angle.querySelector('figcaption').before(group);
+}

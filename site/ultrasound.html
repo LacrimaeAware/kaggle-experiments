@@ -2,8 +2,8 @@
 <html lang="en">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Muscle ultrasound · Kaggle experiments</title><meta name="description" content="What happens when a straight line estimates a curved fibre’s angle? Compare synthetic masks and trace the changes tested in the UMUD competition.">
-<link rel="stylesheet" href="style.css?v=20261215">
-<script defer src="study.js"></script></head>
+<link rel="stylesheet" href="style.css?v=20261215b">
+<script defer src="study.js?v=20261215b"></script></head>
 <body><a class="skip" href="#content">Skip to the study</a>
 <header class="wrap mast"><a class="brand" href="index.html">Kaggle experiments</a><nav aria-label="Studies"><a href="index.html">Overview</a><a href="stellar.html">Stellar classes</a><a href="ultrasound.html" aria-current="page">Ultrasound</a><a href="pokemon.html">Pokémon TCG</a></nav></header>
 <main class="wrap" id="content"><article>
@@ -25,8 +25,8 @@
 <desc id="bend-description">Two parabolas link the same endpoints. At the lower boundary the steep curve has a tangent angle of 30.26 degrees, the shallow one 4.76 degrees.</desc>
 <path d="M10 25H470 M10 163H470" fill="none" stroke="currentColor" stroke-width="1.4"/>
 <path d="M33 25L447 163" fill="none" stroke="#626d68" stroke-width="1.5" stroke-dasharray="5 4"/>
-<path id="steep-curve" d="M33 25Q240 42.25 447 163" fill="none" stroke="var(--green)" stroke-width="3"/>
-<path id="shallow-curve" d="M33 25Q240 145.75 447 163" fill="none" stroke="var(--rust)" stroke-width="3"/>
+<path class="trace-line" pathLength="1" id="steep-curve" d="M33 25Q240 42.25 447 163" fill="none" stroke="var(--green)" stroke-width="3"/>
+<path class="trace-line" pathLength="1" id="shallow-curve" d="M33 25Q240 145.75 447 163" fill="none" stroke="var(--rust)" stroke-width="3"/>
 <circle cx="33" cy="25" r="4" fill="currentColor"/><circle cx="447" cy="163" r="4" fill="currentColor"/>
 <text x="405" text-anchor="end" y="55" id="steep-label" fill="var(--green)">30.26° at end</text>
 <text x="60" y="139" id="shallow-label" fill="var(--rust)">4.76° at end</text>

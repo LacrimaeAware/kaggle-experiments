@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kaggle experiments</title>
 <meta name="description" content="Kaggle projects for learning classification, image measurement and game-agent techniques.">
-<link rel="stylesheet" href="style.css?v=20261215">
+<link rel="stylesheet" href="style.css?v=20261215b">
 </head>
 <body>
 <a class="skip" href="#content">Skip to the studies</a>
@@ -19,40 +19,42 @@
 </nav>
 </header>
 <main class="wrap" id="content">
-<section class="source-intro">
+<section class="observatory">
 <div class="intro">
-<h1>Kaggle experiments</h1>
-<p>When does a better score hide a worse result? Three studies in classification, image measurement and game play.</p>
+<h1>How can a better score mean more mistakes?</h1>
+<p>Three models working together recognized more stars and quasars. On the same 30,000 objects, they also made <strong>375 more mistakes</strong> than a single classifier.</p>
+<a class="go" href="stellar.html">Explore stellar classification <span aria-hidden="true">→</span></a>
 </div>
+<figure class="change-map" aria-label="Changes in classification errors">
+<svg viewBox="0 0 560 307" id="objects" role="img" aria-label="168 errors corrected, 543 introduced. Each mark represents one object."></svg>
+<figcaption><div><b>168</b> corrected <b>543</b> introduced</div>
+<button id="regroup" type="button" hidden>Group by class</button></figcaption>
+<p id="objects-note">Each dot represents an object that only one classifier got right.</p>
+</figure>
 </section>
-<div class="study-index">
-<section class="study-entry">
-<h2>
-<a href="stellar.html">Stellar classification</a>
-</h2>
-<div>
-<p>Why did combining three models raise balanced accuracy while adding 375 errors?</p>
-<a class="entry-link" href="stellar.html">Switch between two accuracy measures</a>
-</div>
+<div class="paths">
+<section>
+<a class="plate" href="ultrasound.html" aria-label="Open the angle experiment"><svg viewBox="0 0 230 163" aria-hidden="true">
+<g stroke="currentColor" fill="none"><path d="M6 27H224M6 136H224"/><path stroke-dasharray="4 6" d="M15 27 215 136"/></g>
+<path class="trace-line" pathLength="1" d="M15 27Q115 20 215 136" fill="none" stroke="#076a9e" stroke-width="3.5"/>
+<path class="trace-line" pathLength="1" d="M15 27Q115 143 215 136" fill="none" stroke="#be4a1b" stroke-width="3.5"/>
+<g fill="currentColor"><circle cx="15" cy="27" r="4"/><circle cx="215" cy="136" r="4"/></g>
+</svg></a><div><h2><a href="ultrasound.html">Muscle ultrasound</a></h2><p>What does a straight line miss when a muscle fibre bends?</p><a href="ultrasound.html" class="entry-link">Vary the curvature</a></div>
 </section>
-<section class="study-entry">
-<h2>
-<a href="ultrasound.html">Muscle ultrasound</a>
-</h2>
-<div>
-<p>Two curved strands give the same fitted angle but meet the boundary 25° apart.</p>
-<a class="entry-link" href="ultrasound.html">Test the effect of curvature</a>
-</div>
-</section>
-<section class="study-entry" id="pokemon">
-<h2><a href="pokemon.html">Pokémon TCG agent</a></h2>
-<div>
-<p>A model copied more recorded moves. Did it win more games?</p>
-<a class="entry-link" href="pokemon.html">Research retrospective</a>
-</div>
+<section id="pokemon">
+<a class="plate" href="pokemon.html" aria-label="Open the card agent study"><svg viewBox="0 0 230 163" aria-hidden="true">
+<g fill="none" stroke="#7ba5bc" stroke-width="2">
+<path stroke-dasharray="4 4" d="M48 81 Q90 81 106 30 M115 85Q155 85 178 28M115 85Q155 85 178 132"/>
+<path class="trace-line" pathLength="1" stroke="#156089" stroke-width="3" d="M48 81H182M48 81Q90 81 106 132"/></g>
+<g stroke="#095d89" stroke-width="2" fill="#eff9ff">
+<rect x="25" y="56" rx="4" width="34" height="50" transform="rotate(-15 40 80)"/><rect x="37" y="54" rx="4" width="34" height="50"/>
+<circle cx="106" cy="30" r="7"/><circle cx="106" cy="81" r="7"/><circle cx="106" cy="132" r="7"/><circle cx="178" cy="28" r="7"/><circle cx="178" cy="132" r="7"/></g>
+<path d="M54 68l8 11-8 11-8-11z" fill="#095d89"/><circle cx="178" cy="81" r="9" fill="#c14e14"/>
+</svg></a><div><h2><a href="pokemon.html">Pokémon TCG agent</a></h2><p>Does copying more recorded moves lead to more wins?</p><a href="pokemon.html" class="entry-link">Follow the decisions</a></div>
 </section>
 </div>
 </main>
+<script src="objects.js" defer></script>
 <footer class="wrap foot">
 <span>LacrimaeAware</span>
 <a href="sources.html">Methods and sources</a>
