@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Stellar classification · Kaggle experiments</title>
-<meta name="description" content="Kaggle projects for learning classification, image measurement and game-agent techniques.">
-<link rel="stylesheet" href="style.css">
+<meta name="description" content="On 30,000 objects, a tree ensemble improved balanced accuracy and made 375 more errors. Switch metrics to see why.">
+<link rel="stylesheet" href="style.css?v=20261215">
+<script defer src="study.js"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to the study</a>
@@ -20,23 +21,72 @@
 </header>
 <main class="wrap" id="content">
 <article>
-<header class="source-intro">
+<header class="study-lead">
 <div class="intro">
-<h1>Stellar<br>classification</h1>
-<p>Comparing feature changes and model combinations for classifying stars, galaxies and quasars.</p>
+<h1>Stellar classification</h1>
+<p>Combining three tree models raised balanced accuracy from 95.10% to 95.37%. The stack also made <strong>375 more mistakes</strong> on 30,000 objects.</p>
+<p class="quiet">A nested validation study of galaxies, quasars and stars.</p>
 </div>
+<figure class="score-view" id="metric-demo">
+<div class="figure-title">Where the stack gained and lost</div>
+<div class="study-controls" hidden>
+<label for="score-choice">Compare by</label>
+<select id="score-choice">
+<option value="balanced">Balanced accuracy</option>
+<option value="ordinary">Ordinary accuracy</option>
+</select>
+</div>
+<p class="figure-unit">Each class’s contribution to the score change, in percentage points</p>
+<div class="effect" data-n="19615" data-corrected="0" data-errors="537"><span>Galaxy</span><i aria-hidden="true" style="--change:-0.91257"></i><b>−0.91</b></div>
+<div class="effect" data-n="6087" data-corrected="40" data-errors="6"><span>Quasar</span><i aria-hidden="true" style="--change:0.18619"></i><b>+0.19</b></div>
+<div class="effect" data-n="4298" data-corrected="128" data-errors="0"><span>Star</span><i aria-hidden="true" style="--change:0.99271"></i><b>+0.99</b></div>
+<figcaption aria-live="polite"><strong>+0.27 points</strong> Each class has equal weight.</figcaption>
+</figure>
 </header>
 <nav class="chapters" aria-label="Stellar chapters">
-<a href="#question">Data and validation</a>
-<a href="#experiments">Experiments</a>
+<a href="#nested">Which metric?</a>
+<a href="#question">June scores</a>
+<a href="#experiments">Feature tests</a>
 <a href="#result">Stacking</a>
 <a href="#limits">Validation</a>
 </nav>
+<section class="chapter" id="nested">
+<h2>Which classifier wins?</h2>
+<div class="chapter-body">
+<p>The stack wins when each class has equal weight. The single model wins when each object has equal weight. Galaxies made up 65% of the sample, so losing a little recall on galaxies cost more correct predictions than the other two classes gained.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Recall by class, nested comparison">
+<table class="paired-results">
+<caption>Recall is the share of each class correctly identified. The last two rows score all predictions.</caption>
+<thead><tr><th scope="col">Class</th><th scope="col">Single model</th><th scope="col">Stack</th><th scope="col">Change (pp)</th></tr></thead>
+<tbody>
+<tr><th scope="row">Galaxy</th><td>95.65%</td><td>92.91%</td><td class="loss">−2.74</td></tr>
+<tr><th scope="row">Quasar</th><td>96.37%</td><td>96.93%</td><td>+0.56</td></tr>
+<tr><th scope="row">Star</th><td>93.28%</td><td>96.25%</td><td>+2.98</td></tr>
+<tr><th scope="row">Balanced accuracy</th><td>95.10%</td><td>95.37%</td><td>+0.27</td></tr>
+<tr><th scope="row">Ordinary accuracy</th><td>95.46%</td><td>94.21%</td><td class="loss">−1.25</td></tr>
+</tbody></table></div>
+<p class="quiet">Changes in percentage points (pp) use unrounded scores.</p>
+<details><summary>How do the 375 extra mistakes add up?</summary>
+<p>The stack corrected 40 quasar and 128 star mistakes. It introduced 537 galaxy and six quasar errors. That gives 543 new errors minus 168 corrections, or 375 more errors.</p>
+<p>For ordinary accuracy, the galaxy loss costs 537 ÷ 30,000 = 1.79 percentage points. For balanced accuracy, it costs one third of 537 ÷ 19,615, or 0.91 points. The chart applies the same calculation to all three classes.</p>
+</details>
+<details><summary>Why combine three tree models?</summary>
+<p>Histogram gradient boosting builds trees sequentially to address earlier errors. Random forests average trees trained on resampled rows. Extra Trees also randomizes the split thresholds. The question was whether those differences would help the models catch each other’s mistakes.</p>
+<p>A class-balanced logistic regression learned to combine their log probabilities. The single model was the same gradient booster used in the stack. Both approaches used class balancing, so this comparison cannot isolate the effect of class weights.</p></details>
+<details><summary>How did the test folds stay separate?</summary>
+<p>A fixed stratified sample supplied five outer folds. Within each training partition, three inner folds generated the predictions used to train a logistic regression. Each fit learned its category codes on its own training rows. The base models then refit on all four training folds before predicting the fifth. Every object received one held-out prediction per approach.</p>
+<p>This follow-up used different models and fewer rows than the June run. The two experiments cannot measure the effect of changing the validation method alone.</p>
+</details>
+<details><summary>How much did redshift contribute?</summary>
+<p>With the same folds, the single model scored 84.55% balanced accuracy using redshift alone, 85.66% using the other nine features and 95.10% using all ten. Removing redshift cost 9.44 percentage points, much more than the 0.27 gained by stacking.</p></details>
+<p class="study-source"><a href="https://github.com/LacrimaeAware/kaggle-experiments/blob/main/predicting-stellar-class/nested_check.py">Reproduce the comparison</a> · <a href="https://github.com/LacrimaeAware/kaggle-experiments/blob/main/predicting-stellar-class/writeup.md">Methods and counts</a> · <a href="sources.html#stellar">Code and data sources</a></p>
+</div>
+</section>
 <section class="chapter" id="question">
-<h2>Data and validation</h2>
+<h2>The original comparison</h2>
 <div class="chapter-body">
 <p>The target was GALAXY, QSO (quasar) or STAR, using sky coordinates, brightness in five bands, redshift and two categorical fields. Balanced accuracy gives each class equal weight.</p>
-<p>Validation split the 577,347 rows into five folds with similar class proportions. Each row was predicted by a model trained on the other folds: an out-of-fold prediction. Comparisons reused these splits; learned feature transforms were fitted only on training rows.</p>
+<p>The original experiments split 577,347 training rows into five stratified folds. Each base model predicted rows from a held-out fold. The stack reused those splits across layers, so these scores are exploratory.</p>
 <figure class="figure" aria-labelledby="stellar-results">
 <div class="figure-title" id="stellar-results">Model validation results</div>
 <p class="figure-unit">Out-of-fold balanced accuracy · 8 June 2026 · higher is better</p>
@@ -85,7 +135,7 @@
 </span>
 </div>
 </div>
-<figcaption>The revised single model supplied part of the gain. Threshold calibration added no improvement.</figcaption>
+<figcaption>The revised single model gained 0.00118. Stacking added 0.00078. Adjusting thresholds reduced the score by 0.00005.</figcaption>
 </figure>
 </div>
 </section>
@@ -93,7 +143,7 @@
 <h2>Feature and model comparisons</h2>
 <div class="chapter-body">
 <p>Early screens used stratified subsamples, with score changes measured against a baseline on the same sample. The initial baseline and final stack used the full training set.</p>
-<p>The best feature change was +0.00018. Later experiments tested different model families and ways to combine their predictions.</p>
+<p>The best feature change added 0.00018, about as much as the baseline varied across three seeds. That gave little reason to keep the extra features. The next experiments changed the models instead.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Feature and model comparisons">
 <table class="">
 <caption>Feature and model comparisons</caption>
@@ -108,27 +158,27 @@
 <tr>
 <th scope="row">Feature screen</th>
 <td>Colour indices, spectral features, PCA and density features.</td>
-<td>Best change: +0.00018 from PCA features.</td>
+<td>PCA features added 0.00018.</td>
 </tr>
 <tr>
 <th scope="row">Noise and capacity</th>
 <td>Three seeds, a larger LightGBM and neighbour features.</td>
-<td>Seed standard deviation about 0.0002. Larger model −0.00595; neighbour features −0.00053.</td>
+<td>Seed standard deviation about 0.0002. Larger model −0.00595. Neighbour features −0.00053.</td>
 </tr>
 <tr>
 <th scope="row">Diagnostics</th>
 <td>Stellar-locus distance, UV excess and threshold checks.</td>
-<td>No gain; redshift supplied 0.554 of feature-importance gain.</td>
+<td>No gain. Redshift accounted for 55.4% of split gain.</td>
 </tr>
 <tr>
 <th scope="row">Model diversity</th>
 <td>An untuned CatBoost and a LightGBM blend.</td>
-<td>CatBoost −0.00738; the blend favoured LightGBM alone.</td>
+<td>CatBoost −0.00738. The blend favoured LightGBM alone.</td>
 </tr>
 <tr>
 <th scope="row">Stacking</th>
 <td>Five tree models, logistic combination and thresholds.</td>
-<td>0.96596 before calibration; 0.96591 after it.</td>
+<td>0.96596 before calibration and 0.96591 after.</td>
 </tr>
 </tbody>
 </table>
@@ -138,7 +188,7 @@
 <section class="chapter" id="result">
 <h2>Stacking comparison</h2>
 <div class="chapter-body">
-<p>The stack used a logistic regression model to combine the five models’ out-of-fold predictions.</p>
+<p>Of the 0.00196 increase over the original LightGBM, 0.00118 came from revising LightGBM itself. Combining five models’ out-of-fold log probabilities with logistic regression supplied the remaining 0.00078.</p>
 <details>
 <summary>Base-model scores from experiment 06</summary>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Out-of-fold balanced accuracy">
@@ -184,7 +234,7 @@
 <section class="chapter" id="limits">
 <h2>Validation</h2>
 <div class="chapter-body">
-<p>Each base model used one configuration. The baseline also used its validation folds for early stopping, making that estimate mildly optimistic.</p>
+<p>The June baseline used its validation folds for early stopping. The five-model stack built a shared category vocabulary from training and test features. Its combiner saw training predictions from base models that could have used labels from the fold being evaluated. The nested comparison above isolates the outer fold throughout.</p>
 <p>
 <a href="sources.html#stellar">Method and model details</a>
 </p>

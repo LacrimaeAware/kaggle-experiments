@@ -1,6 +1,6 @@
 # Kaggle experiments
 
-Experiments with stellar classification, muscle-ultrasound measurement and a Pokémon TCG agent.
+A stellar classifier gained balanced accuracy while making 375 more mistakes. A synthetic curve test exposed an ambiguity in angle measurements. A card-game ranker matched more recorded choices yet won fewer games in a small local comparison.
 
 [Project pages](https://lacrimaeaware.github.io/kaggle-experiments/).
 
@@ -9,5 +9,7 @@ Experiments with stellar classification, muscle-ultrasound measurement and a Pok
 | Stellar classification | Feature engineering, tree models and stacking | How do feature changes and model combinations affect a classifier? | [Case study](https://lacrimaeaware.github.io/kaggle-experiments/stellar.html) |
 | Muscle ultrasound | Segmentation ensembles, ruler recovery and robust angle fitting | How can ultrasound images be turned into muscle measurements? | [Case study](https://lacrimaeaware.github.io/kaggle-experiments/ultrasound.html) |
 | Pokémon TCG agent | Hidden-card search, card embeddings and action-effect modeling | Can an agent learn effects that carry across decks? | [Research retrospective](https://lacrimaeaware.github.io/kaggle-experiments/pokemon.html) |
+
+[Nested classification check](predicting-stellar-class/nested_check.py) · [Curvature test](umud-muscle-architecture/benchmark_lab/check_curvature.py)
 
 [Stellar code](predicting-stellar-class/README.md#code) · [Measurement code](umud-muscle-architecture/README.md#code) · [Sources](PROVENANCE.md) · [MIT license](LICENSE)

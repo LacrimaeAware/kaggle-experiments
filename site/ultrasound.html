@@ -1,25 +1,75 @@
 <!doctype html>
 <html lang="en">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Muscle ultrasound · Kaggle experiments</title><meta name="description" content="Classification and ultrasound measurement experiments.">
-<link rel="stylesheet" href="style.css"></head>
+<title>Muscle ultrasound · Kaggle experiments</title><meta name="description" content="What happens when a straight line estimates a curved fibre’s angle? Compare synthetic masks and trace the changes tested in the UMUD competition.">
+<link rel="stylesheet" href="style.css?v=20261215">
+<script defer src="study.js"></script></head>
 <body><a class="skip" href="#content">Skip to the study</a>
 <header class="wrap mast"><a class="brand" href="index.html">Kaggle experiments</a><nav aria-label="Studies"><a href="index.html">Overview</a><a href="stellar.html">Stellar classes</a><a href="ultrasound.html" aria-current="page">Ultrasound</a><a href="pokemon.html">Pokémon TCG</a></nav></header>
 <main class="wrap" id="content"><article>
-<header class="source-intro"><div class="intro"><h1>Muscle<br>ultrasound</h1><p>Measuring muscle structure from ultrasound images using segmentation, ruler detection and geometric fitting.</p></div></header>
-<nav class="chapters" aria-label="Ultrasound chapters"><a href="#question">Measurements</a><a href="#experiments">Models and fitting</a><a href="#failures">Validation</a><a href="#limits">Code examples</a></nav>
+<header class="study-lead">
+<div class="intro">
+<h1>Muscle ultrasound</h1>
+<p>How well can a straight line estimate the angle of a curved fibre? Two synthetic strands give the same fitted angle but meet the lower boundary <strong>more than 25° apart</strong>.</p>
+<p class="quiet">A geometry check alongside <a href="#experiments">three competition submissions</a> comparing ways to handle unreliable measurements.</p>
+</div>
+<figure class="bend-demo" id="bend-demo">
+<div class="figure-title">Same endpoints, different angles</div>
+<div class="study-controls" hidden>
+<label for="bend">Midpoint offset</label>
+<input type="range" min="0" max="45" step="15" value="45" id="bend">
+<output for="bend">45 px</output>
+</div>
+<svg viewBox="0 0 480 190" role="img" aria-labelledby="bend-title bend-description">
+<title id="bend-title">Opposite bends with identical endpoints</title>
+<desc id="bend-description">Two parabolas link the same endpoints. At the lower boundary the steep curve has a tangent angle of 30.26 degrees, the shallow one 4.76 degrees.</desc>
+<path d="M10 25H470 M10 163H470" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<path d="M33 25L447 163" fill="none" stroke="#626d68" stroke-width="1.5" stroke-dasharray="5 4"/>
+<path id="steep-curve" d="M33 25Q240 42.25 447 163" fill="none" stroke="var(--green)" stroke-width="3"/>
+<path id="shallow-curve" d="M33 25Q240 145.75 447 163" fill="none" stroke="var(--rust)" stroke-width="3"/>
+<circle cx="33" cy="25" r="4" fill="currentColor"/><circle cx="447" cy="163" r="4" fill="currentColor"/>
+<text x="405" text-anchor="end" y="55" id="steep-label" fill="var(--green)">30.26° at end</text>
+<text x="60" y="139" id="shallow-label" fill="var(--rust)">4.76° at end</text>
+</svg>
+<figcaption aria-live="polite"><strong>25.49° apart</strong> Both full-line fits give 18.50°. The dashed line joins the endpoints.</figcaption>
+</figure>
+</header>
+<nav class="chapters" aria-label="Ultrasound chapters"><a href="#curvature">Curvature test</a><a href="#question">Measurements</a><a href="#experiments">Models and fitting</a><a href="#failures">Validation</a><a href="#limits">Code examples</a></nav>
+<section class="chapter" id="curvature"><h2>What a single line misses</h2><div class="chapter-body">
+<p>The target in this test is the tangent where the strand reaches the lower boundary. A straight line fitted to every pixel summarizes the whole strand. What if we fit just the part nearest that boundary?</p>
+
+<p>Both estimates use principal component analysis (PCA) to find the direction in which the pixels spread out most. The local estimate uses only the rightmost quarter of visible pixels, sorted by horizontal position.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Seven synthetic curves"><table class="paired-results">
+<caption>Mean absolute angle error on seven synthetic masks</caption>
+<thead><tr><th scope="col">Visible strand</th><th scope="col">All pixels</th><th scope="col">Local fit</th></tr></thead>
+<tbody><tr><th scope="row">Complete</th><td>7.31°</td><td>1.79°</td></tr><tr><th scope="row">Final quarter hidden</th><td>9.15°</td><td>5.00°</td></tr></tbody></table></div>
+<p>Hiding the final quarter raised the local error from 1.79° to 5.00°. The fit moved away from the endpoint it was supposed to measure. Each mask contains one strand, two horizontal boundaries and no image noise.</p>
+<details><summary>Why do the fitted angles match?</summary>
+<p>Rotating one strand by half a turn produces the opposite bend. The rotation swaps the endpoints and preserves the principal direction of all the pixels. The tangent at one end can still differ from the tangent at the other.</p></details>
+<details><summary>How is the true angle known?</summary>
+<p>The synthetic strand goes 720 pixels right and 240 pixels down. Its midpoint lies <em>h</em> pixels above or below the straight chord. The seven signed offsets range from −45 to +45 pixels in steps of 15.</p>
+<p>For a fraction <em>t</em> of the horizontal distance, the vertical displacement is 240<em>t</em> + 4<em>ht</em>(1 − <em>t</em>). At the right endpoint the slope is (240 − 4<em>h</em>) / 720. Its arctangent gives the reference angle, even when the last quarter is hidden.</p></details>
+<details><summary>Did the local fit improve the competition score?</summary>
+<p>The local fit was a separate synthetic test. The competition experiment below changed how much influence individual angle measurements had on a fit across muscle depth. It used a public ensemble of pretrained models.</p></details>
+<p class="study-source"><a href="https://github.com/LacrimaeAware/kaggle-experiments/blob/main/umud-muscle-architecture/benchmark_lab/check_curvature.py">Reproduce the curvature test</a> · <a href="sources.html#ultrasound">Models and data sources</a></p>
+</div></section>
 <section class="chapter" id="question"><h2>From masks to measurements</h2><div class="chapter-body">
 <p>Segmentation models mark muscle boundaries (aponeuroses) and fibre bundles (fascicles). Geometric fits turn those masks into measurements, while ruler ticks convert pixels to millimetres.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Measurements"><table class=""><caption>Measurements</caption><thead><tr><th scope="col">Quantity</th><th scope="col">Meaning</th></tr></thead><tbody><tr><th scope="row">Pennation angle</th><td>Angle between a fibre bundle and the deep muscle boundary.</td></tr><tr><th scope="row">Fascicle length</th><td>Length along the fibre between the two muscle boundaries.</td></tr><tr><th scope="row">Muscle thickness</th><td>Perpendicular distance between the muscle boundaries.</td></tr></tbody></table></div>
-<p>The UMUD task predicts these quantities for 309 test images. Its score averages absolute errors divided by 6 degrees, 12 mm and 3 mm, respectively. Lower is better.</p>
+<p>The UMUD task predicts these quantities for 309 test images. Its main score term averages absolute errors divided by 6 degrees, 12 mm and 3 mm, respectively. Lower is better.</p>
 <figure class="figure"><div class="figure-title">Public score</div><p class="figure-unit">June to November 2026 · lower is better</p><svg class="trend" viewBox="0 0 680 300" role="img" aria-labelledby="trend-title trend-description"><title id="trend-title">Ultrasound public scores, June to November 2026</title><desc id="trend-description">June 9: 0.61918; July 1: 0.45615; November 9: 0.30038. Lower is better.</desc><line class="grid" x1="60" x2="650" y1="238.11" y2="238.11"/><text x="45" y="244.11" text-anchor="end">0.30</text><line class="grid" x1="60" x2="650" y1="178.65" y2="178.65"/><text x="45" y="184.65" text-anchor="end">0.40</text><line class="grid" x1="60" x2="650" y1="119.19" y2="119.19"/><text x="45" y="125.19" text-anchor="end">0.50</text><line class="grid" x1="60" x2="650" y1="59.73" y2="59.73"/><text x="45" y="65.73" text-anchor="end">0.60</text><polyline class="line" points="60.00,48.33 144.84,145.26 650.00,237.88"/><circle class="point" cx="60.00" cy="48.33" r="5"><title>9 Jun 2026: 0.61918</title></circle><text x="60.00" y="288" text-anchor="start">9 Jun</text><circle class="point" cx="144.84" cy="145.26" r="5"><title>1 Jul 2026: 0.45615</title></circle><text x="144.84" y="288" text-anchor="middle">1 Jul</text><circle class="final" cx="650.00" cy="237.88" r="5"><title>9 Nov 2026: 0.30038</title></circle><text x="650.00" y="288" text-anchor="end">9 Nov</text><text class="value" x="73" y="36.33">0.61918</text><text class="value" x="638" y="220.88" text-anchor="end">0.30038</text></svg><figcaption>Ruler and mask changes improved the early pipeline. The November experiments used a pretrained-model ensemble and robust angle fitting.</figcaption></figure>
 </div></section>
 <section class="chapter" id="experiments"><h2>Models and angle fitting</h2><div class="chapter-body">
 <p>The first pipeline used two ResNet-34 U-Nets. Correcting ruler scales, selecting the muscle boundaries and retaining fainter fascicle fragments brought its score to 0.45615 in July.</p>
 <p>The November experiments followed a <a href="https://www.kaggle.com/code/prvsiyan/trying-some-stuff-with-ultrasound-geometry">public geometry and texture method</a>. It combines measurements from six pretrained model pairs, estimates fibre angle from image texture, and fits fascicle angle against depth within the muscle.</p>
-<p>Robust fitting (Huber reweighting) reduced the influence of isolated angle outliers. The ensemble weights stayed the same.</p>
-<div class="table-wrap" tabindex="0" role="region" aria-label="November 9, 2026. Lower is better."><table class="score-table"><caption>November 9, 2026. Lower is better.</caption><thead><tr><th scope="col">Method</th><th scope="col">Public score</th></tr></thead><tbody><tr><th scope="row">Public pretrained-model ensemble</th><td>0.30108</td></tr><tr><th scope="row">Ensemble with robust angle-depth fitting</th><td><strong>0.30038</strong></td></tr><tr><th scope="row">Excluding failed model measurements</th><td>0.30545</td></tr></tbody></table></div>
-<p>Most of the change from July came from the public ensemble and its measurement recipe. Robust fitting gave a smaller improvement; excluding failed model measurements worsened the score.</p>
+<p>The November comparison changed the fit from weighted least squares to Huber reweighting. A fragment with an unusually large residual gets less influence on the next fit. The pretrained models, their weights, the depth target and the texture blend stayed fixed.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="November 9, 2026. Lower is better."><table class="score-table"><caption>November 9, 2026. Lower is better.</caption><thead><tr><th scope="col">Method</th><th scope="col">Public score</th></tr></thead><tbody><tr><th scope="row">Reproduced public ensemble</th><td>0.30108</td></tr><tr><th scope="row">Ensemble with robust angle-depth fitting</th><td><strong>0.30038</strong></td></tr><tr><th scope="row">Excluding failed model measurements</th><td>0.30545</td></tr></tbody></table></div>
+<p>Switching from the July pipeline to the public method lowered the score by 0.15507. The isolated change to robust fitting lowered it by <strong>0.00070</strong>. The leaderboard cannot tell us whether that small change will persist on new images.</p>
+<details><summary>How close was the reproduction?</summary>
+<p>The reproduction matched all three published predictions for 308 of 309 images. On one image, fascicle length differed by 0.001 mm. The public score matched at 0.30108.</p></details>
+<details><summary>Why keep a worse result?</summary>
+<p>A separate rule excluded failed geometric measurements when another estimate was available. That raised the score by 0.00437 relative to the same control. Dropping measurements also changes the mix of models that contribute, so the comparison cannot tell us which fragments were accurate.</p></details>
+<p class="study-source"><a href="https://github.com/LacrimaeAware/kaggle-experiments/blob/main/umud-muscle-architecture/JOURNEY.md">Submission history</a> · <a href="sources.html#ultrasound">Model credits</a></p>
 </div></section>
 <section class="chapter" id="failures"><h2>Local checks and competition results</h2><div class="chapter-body">
 <p>A 35-image expert benchmark exposed measurement bugs, but several changes it preferred worsened competition results. One fascicle-length rule moved the public score from 0.47473 to 0.49983.</p>
@@ -27,7 +77,7 @@
 <p>The test images also include new devices, muscles and related frames. Image grouping and the choice of validation examples matter when comparing models.</p>
 </div></section>
 <section class="chapter" id="limits"><h2>Measurement code</h2><div class="chapter-body"><p>The code examples cover the error metric, ruler detection, synthetic masks and boundary fits.</p><a class="entry-link" href="sources.html#ultrasound">Methods, model sources and code</a></div></section>
-<nav class="pager"><a href="stellar.html">Stellar classification study</a><a href="index.html">All studies</a></nav>
+<nav class="next-study" aria-label="Next study"><a href="stellar.html">Stellar classification study</a><a href="index.html">All studies</a></nav>
 </article></main>
 <footer class="wrap foot"><span>LacrimaeAware</span><a href="sources.html">Methods and sources</a></footer>
 </body></html>

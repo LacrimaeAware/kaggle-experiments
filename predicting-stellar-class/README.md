@@ -4,12 +4,13 @@ Predicting stars, galaxies and quasars in [Kaggle Playground Series S6E6](https:
 
 [View the study](https://lacrimaeaware.github.io/kaggle-experiments/stellar.html) · [Experiments](JOURNEY.md) · [Method and results](writeup.md)
 
-The experiments compare feature engineering and model combinations using five-fold balanced accuracy. A revised LightGBM reached 0.96518; combining five tree models with logistic regression reached 0.96596.
+In a nested comparison on 30,000 objects, a three-model stack improved balanced accuracy from 0.95099 to 0.95365 while making 375 more errors. The [class-by-class comparison](writeup.md#a-separate-nested-comparison) explains the trade-off. The original 577,347-row experiments used a different stack and reused folds across layers.
 
 ## Code
 
 | File | Example |
 |---|---|
+| [nested_check.py](nested_check.py) | Paired model comparisons, recall and redshift ablations |
 | [baseline.py](baseline.py) | LightGBM, stratified folds and out-of-fold predictions |
 | [experiments6.py](experiments6.py) | Five-model stack and per-class threshold calibration |
 | [eda.py](eda.py) | Class proportions, feature types and missing values |
@@ -21,11 +22,12 @@ Use Python 3.13 and the packages in [requirements.txt](requirements.txt). Place 
 
 ```sh
 python -m pip install -r requirements.txt
+python nested_check.py
 python eda.py
 python baseline.py
 python experiments6.py
 ```
 
-The modelling scripts write `id,class` predictions under `results/`. `python baseline.py --limit 20000` runs a smaller setup example; the comparison above uses all 577,347 training rows.
+The modelling scripts write `id,class` predictions under `results/`. `python baseline.py --limit 20000` runs a smaller setup example. The June comparison used all 577,347 training rows. The nested check reads only the training CSV and prints metrics without writing submissions.
 
 </details>

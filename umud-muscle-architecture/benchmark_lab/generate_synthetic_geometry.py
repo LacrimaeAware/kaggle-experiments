@@ -1,4 +1,4 @@
-"""Generate synthetic band/strand geometry benchmarks with exact measurements.
+"""Generate synthetic band/strand geometry benchmarks with reference measurements.
 
 Each case contains two boundary bands, internal strands, a known pixel scale
 and target measurements calculated from the generated coordinates.
@@ -243,13 +243,13 @@ def normalized_score(truth: dict[str, float], pred: dict[str, float | None]) -> 
     vals = []
     for col in ("pa_deg", "fl_mm", "mt_mm"):
         pred_val = pred.get(col)
-        if pred_val is None:
+        if pred_val is None or not math.isfinite(float(pred_val)):
             out[f"{col}_error_units"] = ""
             continue
         err = abs(float(pred_val) - float(truth[col])) / TOL[col]
         out[f"{col}_error_units"] = err
         vals.append(err)
-    out["overall_error_units"] = "" if not vals else float(np.mean(vals))
+    out["overall_error_units"] = float(np.mean(vals)) if len(vals) == len(TOL) else ""
     return out
 
 
@@ -330,7 +330,7 @@ def main() -> None:
             "scale_px_per_mm": args.px_per_mm,
             "label_mode": "synthetic_exact",
             "priority": truth["family"],
-            "notes": "Abstract two-boundary strand geometry with exact generated targets.",
+            "notes": "Abstract two-boundary strand geometry with sampled geometric targets.",
         })
         pred = {"pa_deg": None, "fl_mm": None, "mt_mm": None}
         measure_error = ""
@@ -376,7 +376,11 @@ def main() -> None:
     for fam, vals in sorted(summary.items()):
         summary_rows.append({
             "family": fam,
-            "n": len(vals["overall"]),
+            "n": sum(row["family"] == fam for row in score_rows),
+            "n_complete": len(vals["overall"]),
+            "n_pa": len(vals["pa"]),
+            "n_fl": len(vals["fl"]),
+            "n_mt": len(vals["mt"]),
             "overall_error_units": "" if not vals["overall"] else float(np.mean(vals["overall"])),
             "fl_error_units": "" if not vals["fl"] else float(np.mean(vals["fl"])),
             "pa_error_units": "" if not vals["pa"] else float(np.mean(vals["pa"])),

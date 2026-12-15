@@ -13,6 +13,8 @@ Whether a five-model tree ensemble with a balanced logistic meta-model and thres
 - Validation: base out-of-fold via the fold CV; the meta-model fit via CV over the stack features; the thresholds fit on disjoint out-of-fold rows. The final output file fits meta and thresholds on all out-of-fold rows and applies them to the test set.
 - Code: experiments6.py.
 
+The base and combiner folds overlap across layers. These results are exploratory. A [separate nested comparison](../../writeup.md#a-separate-nested-comparison) keeps each outer test fold separate throughout.
+
 ## Results
 
 | component | OOF bal_acc |

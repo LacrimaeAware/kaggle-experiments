@@ -2,13 +2,13 @@
 <html lang="en" class="sources-page">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Methods and sources · Kaggle experiments</title><meta name="description" content="Methods and evidence for the three Kaggle studies.">
-<link rel="stylesheet" href="style.css"></head>
+<link rel="stylesheet" href="style.css?v=20261215"></head>
 <body><a class="skip" href="#content">Skip to the study</a>
 <header class="wrap mast"><a class="brand" href="index.html">Kaggle experiments</a><nav aria-label="Studies"><a href="index.html">Overview</a><a href="stellar.html">Stellar classes</a><a href="ultrasound.html">Ultrasound</a><a href="pokemon.html">Pokémon TCG</a></nav></header>
 <main class="wrap" id="content"><article>
 <header class="source-intro"><div class="intro"><h1>Methods<br>and sources</h1><p>Cross-validation, measurement definitions and the methods behind the studies.</p></div></header>
-<section class="chapter" id="stellar"><h2>Stellar classification</h2><div class="chapter-body"><p>The models used five stratified folds. Each row was predicted by a model trained on the other folds, so the comparison used out-of-fold predictions.</p>
-<details><summary>Cross-validation code</summary><pre><code>def run_cv(cfg, X, y, X_test, classes):
+<section class="chapter" id="stellar"><h2>Stellar classification</h2><div class="chapter-body"><p>The June scores used five stratified folds. Reusing the base predictions across stacking layers allowed information from the evaluation fold into training. The separate 30,000-row comparison uses five outer folds and three inner folds. Each fit learns category codes on its own training rows. See the <a href="https://github.com/LacrimaeAware/kaggle-experiments/blob/main/predicting-stellar-class/nested_check.py">nested validation script</a> for the comparison.</p>
+<details><summary>June baseline code</summary><pre><code>def run_cv(cfg, X, y, X_test, classes):
     &quot;&quot;&quot;StratifiedKFold CV. Returns OOF probabilities, mean test probabilities,
     and the out-of-fold balanced accuracy.&quot;&quot;&quot;
     n_class = len(classes)
@@ -37,7 +37,7 @@
     print(f&quot;OOF balanced accuracy: {oof_score:.4f}&quot;)
     return oof, test_pred, oof_score</code></pre></details>
 <p><a href="https://www.kaggle.com/competitions/playground-series-s6e6">Stellar classification competition</a> · <a href="https://github.com/LacrimaeAware/kaggle-experiments/blob/main/predicting-stellar-class/experiments6.py">Stacking code</a></p></div></section>
-<section class="chapter" id="ultrasound"><h2>Ultrasound measurements</h2><div class="chapter-body"><p>The metric averages the angle, length and thickness errors after dividing by their respective tolerances. Small median-error and RMSE terms break ties.</p>
+<section class="chapter" id="ultrasound"><h2>Ultrasound measurements</h2><div class="chapter-body"><p>The metric averages the angle, length and thickness errors after dividing by their respective tolerances. Small median-error and RMSE terms contribute with weights of 10⁻⁶ and 10⁻⁹. The separate <a href="https://github.com/LacrimaeAware/kaggle-experiments/blob/main/umud-muscle-architecture/benchmark_lab/check_curvature.py">curvature check</a> compares two fits on synthetic masks.</p>
 <details><summary>Measurement-error code</summary><pre><code>def umud_score(
     solution: pd.DataFrame,
     submission: pd.DataFrame,
@@ -55,6 +55,10 @@
         if col not in submission.columns:
             raise MetricInputError(f&quot;Submission is missing &#x27;{col}&#x27;.&quot;)
 
+    if not len(solution):
+        raise MetricInputError(&quot;Solution is empty.&quot;)
+    if solution[row_id_column_name].isna().any() or submission[row_id_column_name].isna().any():
+        raise MetricInputError(&quot;IDs cannot be missing.&quot;)
     if solution[row_id_column_name].duplicated().any():
         raise MetricInputError(&quot;Solution contains duplicate IDs.&quot;)
     if submission[row_id_column_name].duplicated().any():
@@ -69,6 +73,9 @@
     if len(merged) != len(solution):
         raise MetricInputError(f&quot;Submission is missing {len(solution) - len(merged)} rows.&quot;)
 
+    if len(merged) != len(submission):
+        raise MetricInputError(&quot;Submission has unexpected IDs.&quot;)
+
     primary = 0.0
     secondary = 0.0
     tertiary = 0.0
@@ -81,7 +88,9 @@
         if merged[pred_col].isna().any():
             raise MetricInputError(f&quot;Column &#x27;{col}&#x27; contains missing or non-numeric values.&quot;)
 
-        y_true = merged[true_col].to_numpy(dtype=float)
+        y_true = pd.to_numeric(merged[true_col], errors=&quot;coerce&quot;).to_numpy(dtype=float)
+        if not np.isfinite(y_true).all():
+            raise MetricInputError(f&quot;Invalid solution values in {col}.&quot;)
         y_pred = merged[pred_col].to_numpy(dtype=float)
         if not np.isfinite(y_pred).all():
             raise MetricInputError(f&quot;Column &#x27;{col}&#x27; contains infinite values.&quot;)
@@ -134,6 +143,7 @@
   </div>
 </section>
 <section class="chapter"><h2>Licenses</h2><div class="chapter-body"><p>The selected code uses the <a href="licenses/MIT.txt">MIT license</a>. Lora uses the <a href="licenses/OFL-Lora.txt">SIL Open Font License</a>. Competition data and third-party models retain their providers' terms.</p></div></section>
+<p class="source-note">AI tools assisted with code, analysis and editing. The nested classification comparison and synthetic curvature test are separate follow-up experiments.</p>
 </article></main>
 <footer class="wrap foot"><span>LacrimaeAware</span><a href="sources.html">Methods and sources</a></footer>
 </body></html>

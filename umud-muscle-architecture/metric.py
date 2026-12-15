@@ -42,6 +42,10 @@ def umud_score(
         if col not in submission.columns:
             raise MetricInputError(f"Submission is missing '{col}'.")
 
+    if not len(solution):
+        raise MetricInputError("Solution is empty.")
+    if solution[row_id_column_name].isna().any() or submission[row_id_column_name].isna().any():
+        raise MetricInputError("IDs cannot be missing.")
     if solution[row_id_column_name].duplicated().any():
         raise MetricInputError("Solution contains duplicate IDs.")
     if submission[row_id_column_name].duplicated().any():
@@ -56,6 +60,9 @@ def umud_score(
     if len(merged) != len(solution):
         raise MetricInputError(f"Submission is missing {len(solution) - len(merged)} rows.")
 
+    if len(merged) != len(submission):
+        raise MetricInputError("Submission has unexpected IDs.")
+
     primary = 0.0
     secondary = 0.0
     tertiary = 0.0
@@ -68,7 +75,9 @@ def umud_score(
         if merged[pred_col].isna().any():
             raise MetricInputError(f"Column '{col}' contains missing or non-numeric values.")
 
-        y_true = merged[true_col].to_numpy(dtype=float)
+        y_true = pd.to_numeric(merged[true_col], errors="coerce").to_numpy(dtype=float)
+        if not np.isfinite(y_true).all():
+            raise MetricInputError(f"Invalid solution values in {col}.")
         y_pred = merged[pred_col].to_numpy(dtype=float)
         if not np.isfinite(y_pred).all():
             raise MetricInputError(f"Column '{col}' contains infinite values.")
@@ -94,6 +103,7 @@ def local_metric_report(
     row_id_column_name: str = "image_id",
 ) -> pd.DataFrame:
     """Return per-target MAE, MedAE, RMSE, bias, and normalized MAE."""
+    umud_score(solution, submission, row_id_column_name)
     merged = solution.merge(
         submission,
         on=row_id_column_name,
